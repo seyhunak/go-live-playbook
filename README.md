@@ -12,7 +12,7 @@
 
 Four levels of freedom for an AI agent, and nine controls that decide when it moves up or down. Each control gets a diagram, pseudocode, evidence and the ways it fails. It comes as a 21-page PDF, a 20-slide deck you can edit and present, an 80-second GIF of the slides and a small program that decides from a log.
 
-**[Read the playbook (PDF)](Go-live-playbook.pdf)** · **[Download the slide deck (PPTX)](https://github.com/seyhunak/go-live-playbook/raw/main/Go-live-playbook.pptx)** · **[Open the animated version (GIF)](Go-live-playbook.gif)**
+**[Read the playbook (PDF)](Go-live-playbook.pdf)** · **[Download the slide deck (PPTX)](https://github.com/seyhunak/go-live-playbook/raw/main/Go-live-playbook.pptx)** · **[Open the animated version (GIF)](Go-live-playbook.gif)** · **[Read the blog post](https://seyhunakyurek.com/blog/go-live-playbook)**
 
 ![Animated preview of all 20 slides, from the four levels through the nine controls, sample sizes, a worked example and a ten-week plan](Go-live-playbook.gif)
 
