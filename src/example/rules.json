@@ -1,0 +1,11 @@
+{
+  "version": "v2",
+  "types": {
+    "Order status":   {"level": 1, "top": 3, "limit": 0.01},
+    "Address change": {"level": 1, "top": 2, "limit": 0.01},
+    "Invoice copy":   {"level": 2, "top": 3, "limit": 0.01},
+    "Small refund":   {"level": 2, "top": 3, "limit": 0.02},
+    "Cancellation":   {"level": 1, "top": 2, "limit": 0.02},
+    "Large refund":   {"level": 1, "top": 1, "limit": 0.01}
+  }
+}

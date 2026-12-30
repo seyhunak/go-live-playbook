@@ -1,0 +1,1739 @@
+[
+ {
+  "n": 1,
+  "h": 150,
+  "labels": [],
+  "name": "Written pass mark",
+  "where": "Is it good enough?",
+  "tag": "The line is drawn before anybody sees a result",
+  "title": "Write the pass mark before you see the results",
+  "lead": "Decide what “good enough” means while nobody knows the score: the error limit, the number of cases, and which errors are serious. Afterwards, every result looks close enough.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "What a mistake costs"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "d",
+    "Owner sets the pass mark"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "p",
+    "Test on enough cases"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Pass or fail"
+   ],
+   [
+    162,
+    98,
+    120,
+    50,
+    "r",
+    "Written and dated first"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "r",
+    "Number of cases, fixed"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     222,
+     98
+    ],
+    [
+     222,
+     50
+    ]
+   ],
+   [
+    [
+     394,
+     98
+    ],
+    [
+     394,
+     50
+    ]
+   ]
+  ],
+  "how": [
+   "Write the highest error rate you accept, for each case type.",
+   "List the serious errors. One of them blocks the launch, whatever the average says.",
+   "Fix the number of cases in advance, and test once you have them."
+  ],
+  "code": [
+   "mark = {\"limit\": 0.01, \"cases\": 299, \"errors_allowed\": 0, \"serious\": 0}",
+   "sign(mark, owner, date)                       # before the first result",
+   "result = test(agent, cases)",
+   "launch = passes(result, mark)                 # no “nearly”, no second mark"
+  ],
+  "chart": {
+   "title": "Large heart-disease trials that reported a clear benefit",
+   "labels": [
+    "Published before 2000",
+    "Published after 2000"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     57,
+     8
+    ]
+   ],
+   "hi": [
+    1
+   ],
+   "unit": "%",
+   "max": 66
+  },
+  "chartsrc": "Source: Kaplan and Irvin, 2015.{1} 55 large US trials, 30 before 2000 and 25 after.",
+  "evidence": "After 2000, trials had to declare their goal in advance, and far fewer reported success. Other things changed too, so this is a strong hint and not proof.",
+  "stat": "57% → 8%",
+  "statText": "large heart trials reporting a clear benefit, before and after goals were declared in advance",
+  "short": "Kaplan and Irvin, 2015. 55 US trials. Other things changed over the same period.",
+  "use": [
+   "You are about to test",
+   "Several people want to launch",
+   "A mistake costs real money"
+  ],
+  "avoid": [
+   "The mark is a round number",
+   "Nobody owns the decision",
+   "The test set was used for tuning"
+  ],
+  "fail": [
+   [
+    "It is set after the results",
+    "Date it, and store it with the test"
+   ],
+   [
+    "It is one average for everything",
+    "Set one limit per case type (3)"
+   ],
+   [
+    "The team tests until it passes",
+    "Fix the number of cases, and log every attempt"
+   ]
+  ],
+  "when": "Before any test",
+  "owner": "Business owner",
+  "takes": "One meeting",
+  "stops": "Moving the goalposts",
+  "weak": "Set after the results",
+  "notes": "Write the limit, the number of cases and the serious errors before anybody sees a score. In this study of 55 large heart trials, 57 percent reported a clear benefit before 2000 and 8 percent after. Declaring the goal in advance became normal around that time. Other things changed too, so treat it as a strong hint, not proof."
+ },
+ {
+  "n": 2,
+  "h": 150,
+  "labels": [],
+  "name": "Shadow run",
+  "where": "Is it good enough?",
+  "tag": "The agent works on live cases, and nobody uses its answers",
+  "title": "Run it on your live cases before anybody relies on it",
+  "lead": "The agent handles real cases beside the team, but its answers go nowhere. You compare the two. It is the cheapest way to learn how your own cases differ from the test set.",
+  "nodes": [
+   [
+    0,
+    49,
+    110,
+    50,
+    "q",
+    "Live case"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "d",
+    "Team decides, as today"
+   ],
+   [
+    162,
+    98,
+    120,
+    50,
+    "m",
+    "Agent decides, unused"
+   ],
+   [
+    334,
+    49,
+    120,
+    50,
+    "p",
+    "Compare the two"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Error rate per case type"
+   ],
+   [
+    543,
+    98,
+    131,
+    50,
+    "r",
+    "Every difference explained"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     74
+    ],
+    [
+     136,
+     74
+    ],
+    [
+     136,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     110,
+     74
+    ],
+    [
+     136,
+     74
+    ],
+    [
+     136,
+     123
+    ],
+    [
+     162,
+     123
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     308,
+     25
+    ],
+    [
+     308,
+     74
+    ],
+    [
+     334,
+     74
+    ]
+   ],
+   [
+    [
+     282,
+     123
+    ],
+    [
+     308,
+     123
+    ],
+    [
+     308,
+     74
+    ],
+    [
+     334,
+     74
+    ]
+   ],
+   [
+    [
+     454,
+     74
+    ],
+    [
+     500,
+     74
+    ],
+    [
+     500,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     74
+    ],
+    [
+     500,
+     74
+    ],
+    [
+     500,
+     123
+    ],
+    [
+     543,
+     123
+    ]
+   ]
+  ],
+  "how": [
+   "Give the agent the same case at the same moment as the team.",
+   "Keep its answer hidden, so that it cannot influence anyone.",
+   "Have a third person settle each difference. The team can be wrong too."
+  ],
+  "code": [
+   "human = team.decide(case)                     # this is what really happens",
+   "shadow = agent.decide(case, dry_run=True)     # no email, no payment, no write",
+   "if shadow != human: judge.settle(case, human, shadow)",
+   "log(case.type, shadow, correct=judge.answer)"
+  ],
+  "chart": {
+   "title": "Patients with sepsis, by whether a widely used alert caught them",
+   "labels": [
+    "Missed",
+    "Caught"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     67,
+     33
+    ]
+   ],
+   "hi": [
+    0
+   ],
+   "unit": "%",
+   "max": 78
+  },
+  "chartsrc": "Source: Wong and others, 2021.{2} One US health system, 2,552 cases of sepsis.",
+  "evidence": "Hundreds of hospitals already used this alert when one of them checked it on its own patients. It also raised the alarm on 18% of all stays.",
+  "stat": "67%",
+  "statText": "of sepsis cases missed by an alert that hundreds of hospitals already used, checked at one of them",
+  "short": "Wong and others, 2021. One US health system, 38,455 hospital stays.",
+  "use": [
+   "The test set is old or clean",
+   "The team still does the work",
+   "Mistakes would reach customers"
+  ],
+  "avoid": [
+   "The agent can really act",
+   "It covers one quiet week",
+   "Nobody has time to compare"
+  ],
+  "fail": [
+   [
+    "It covers only easy weeks",
+    "Include a month end, a holiday or a peak"
+   ],
+   [
+    "The team’s answer counts as the truth",
+    "Let a third person settle the differences"
+   ],
+   [
+    "It never ends",
+    "Fix the number of cases, then decide"
+   ]
+  ],
+  "when": "Before launch",
+  "owner": "Product lead",
+  "takes": "Time to compare",
+  "stops": "Surprises in live cases",
+  "weak": "Covers a quiet week",
+  "notes": "In shadow, the agent sees live cases but its answers go nowhere. This study checked a sepsis alert that hundreds of hospitals already used. At one health system it missed 67 percent of the sepsis cases and still raised the alarm on 18 percent of all stays. Somebody else’s test does not tell you how it works on your cases."
+ },
+ {
+  "n": 3,
+  "h": 150,
+  "labels": [],
+  "name": "Case types",
+  "where": "Is it good enough?",
+  "tag": "Every type of case gets its own result and its own level",
+  "title": "A good average can hide one bad type of case",
+  "lead": "An agent does not have one error rate. It has one for each type of case. Split the results before you decide, and let each type move forward on its own evidence.",
+  "nodes": [
+   [
+    0,
+    49,
+    110,
+    50,
+    "q",
+    "All cases"
+   ],
+   [
+    162,
+    49,
+    120,
+    50,
+    "p",
+    "Sort by type"
+   ],
+   [
+    334,
+    0,
+    140,
+    40,
+    "p",
+    "Order status: ready"
+   ],
+   [
+    334,
+    54,
+    140,
+    40,
+    "p",
+    "Address: more cases"
+   ],
+   [
+    334,
+    108,
+    140,
+    40,
+    "d",
+    "Cancellation: people"
+   ],
+   [
+    543,
+    49,
+    131,
+    50,
+    "a",
+    "One level per type"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     74
+    ],
+    [
+     162,
+     74
+    ]
+   ],
+   [
+    [
+     282,
+     74
+    ],
+    [
+     334,
+     74
+    ]
+   ],
+   [
+    [
+     308,
+     74
+    ],
+    [
+     308,
+     20
+    ],
+    [
+     334,
+     20
+    ]
+   ],
+   [
+    [
+     308,
+     74
+    ],
+    [
+     308,
+     128
+    ],
+    [
+     334,
+     128
+    ]
+   ],
+   [
+    [
+     474,
+     74
+    ],
+    [
+     543,
+     74
+    ]
+   ],
+   [
+    [
+     474,
+     20
+    ],
+    [
+     508,
+     20
+    ],
+    [
+     508,
+     74
+    ]
+   ],
+   [
+    [
+     474,
+     128
+    ],
+    [
+     508,
+     128
+    ],
+    [
+     508,
+     74
+    ]
+   ]
+  ],
+  "how": [
+   "Choose four to eight types that differ in difficulty or in harm.",
+   "Count errors for each type, never only in total.",
+   "Launch the types that pass. The others wait, and do not hold them back."
+  ],
+  "code": [
+   "for kind, cases in group_by(log, \"type\"):",
+   "    rate = highest_plausible(errors(cases), len(cases))   # see page 17",
+   "    level[kind] = decide(rate, limit[kind], level[kind])",
+   "# never decide(all_cases): the easy types hide the hard ones"
+  ],
+  "chart": {
+   "title": "Highest error rate of three face-analysis products, by group",
+   "labels": [
+    "Lighter-skinned men",
+    "Darker-skinned women"
+   ],
+   "series": [
+    "Rate"
+   ],
+   "values": [
+    [
+     0.8,
+     34.7
+    ]
+   ],
+   "hi": [
+    1
+   ],
+   "unit": "%",
+   "max": 40
+  },
+  "chartsrc": "Source: Buolamwini and Gebru, 2018.{3} Three commercial products that guess gender from a photo.",
+  "evidence": "The same products were almost perfect for one group and wrong up to a third of the time for another. Only the split showed it.",
+  "stat": "0.8% vs 34.7%",
+  "statText": "highest error rates of the same face-analysis products, for two groups of people",
+  "short": "Buolamwini and Gebru, 2018. Three commercial products, tested in 2017 and 2018.",
+  "use": [
+   "Cases differ in difficulty",
+   "One type could do real harm",
+   "Some types are rare"
+  ],
+  "avoid": [
+   "There are dozens of types",
+   "A type gets five cases a month",
+   "Types are chosen after the results"
+  ],
+  "fail": [
+   [
+    "The easy type hides the hard one",
+    "Report the worst type first"
+   ],
+   [
+    "A rare type never gets enough cases",
+    "Keep it with people, or test on old cases"
+   ],
+   [
+    "Cases land in the wrong type",
+    "Let code sort them, and check the sorting"
+   ]
+  ],
+  "when": "Every decision",
+  "owner": "Product lead",
+  "takes": "A label on each case",
+  "stops": "A flattering average",
+  "weak": "Rare types stay unknown",
+  "notes": "An agent has one error rate for each type of case. In this study, three commercial products that guess gender from a photo had error rates of up to 0.8 percent for lighter-skinned men and up to 34.7 percent for darker-skinned women. The average hid it. Split first, then decide."
+ },
+ {
+  "n": 4,
+  "h": 150,
+  "labels": [],
+  "name": "Small first release",
+  "where": "How much can go wrong?",
+  "tag": "A few cases first, picked at random",
+  "title": "Start small, with cases picked by chance",
+  "lead": "Give the agent a small share of live cases, and widen it in steps. If something is wrong, it is wrong for a few people. The share must be random, or the pilot proves nothing.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "All cases of one type"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "p",
+    "Pick 5% at random"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "m",
+    "Agent handles them"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Small, known damage"
+   ],
+   [
+    162,
+    98,
+    120,
+    50,
+    "q",
+    "The rest, as before"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "d",
+    "Person checks every one"
+   ],
+   [
+    543,
+    98,
+    131,
+    50,
+    "r",
+    "Then 20%, 50%, all"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     222,
+     50
+    ],
+    [
+     222,
+     98
+    ]
+   ],
+   [
+    [
+     394,
+     50
+    ],
+    [
+     394,
+     98
+    ]
+   ],
+   [
+    [
+     454,
+     123
+    ],
+    [
+     543,
+     123
+    ]
+   ]
+  ],
+  "how": [
+   "Let code pick the cases, not the team.",
+   "Widen in steps written down in advance, such as 5%, 20%, 50% and 100%.",
+   "Wait at each step until the number of cases is reached, not until a date."
+  ],
+  "code": [
+   "share = steps[current]                        # 0.05, 0.20, 0.50, 1.00",
+   "if hash(case.id) % 100 < share * 100: agent.handle(case)",
+   "else: team.handle(case)                       # still in practice",
+   "if enough_cases() and within_limit(): current += 1"
+  ],
+  "chart": {
+   "title": "What tested product ideas did, by the estimate of one large software company",
+   "labels": [
+    "Helped",
+    "Changed nothing",
+    "Made it worse"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     33,
+     33,
+     33
+    ]
+   ],
+   "hi": [
+    2
+   ],
+   "unit": "%",
+   "max": 40
+  },
+  "chartsrc": "Source: Kohavi and others, 2009.{4} The team’s own rough estimate: a third each.",
+  "evidence": "Somebody believed in each of these ideas, or it would not have been built. A small release is how you find the bad third cheaply.",
+  "stat": "1 in 3",
+  "statText": "product ideas made things worse when one large software company tested them",
+  "short": "Kohavi and others, 2009. A rough estimate by the company’s own experiment team.",
+  "use": [
+   "Cases arrive all the time",
+   "You can route by case",
+   "The effect shows within days"
+  ],
+  "avoid": [
+   "Volunteers choose the cases",
+   "One wrong case is a disaster",
+   "The share grows by date"
+  ],
+  "fail": [
+   [
+    "The pilot team gets the easy cases",
+    "Pick at random, and compare the mix"
+   ],
+   [
+    "The pilot never ends",
+    "Write the steps and the numbers first"
+   ],
+   [
+    "Everyone watches the pilot closely",
+    "Expect worse results later, and keep sampling (6)"
+   ]
+  ],
+  "when": "First weeks live",
+  "owner": "Engineering lead",
+  "takes": "A routing rule",
+  "stops": "A bad day for everyone",
+  "weak": "Only easy cases",
+  "notes": "A small first release limits the damage. One large software company estimated that about a third of its tested ideas helped, a third changed nothing and a third made things worse. That is a rough estimate from its own team in 2009. The share must be picked by chance. If the pilot team picks the cases, you learn how the agent does on easy ones."
+ },
+ {
+  "n": 5,
+  "h": 150,
+  "labels": [
+   [
+    400,
+    18,
+    "Yes"
+   ],
+   [
+    314,
+    78,
+    "No"
+   ]
+  ],
+  "name": "Hard limits",
+  "where": "How much can go wrong?",
+  "tag": "Code stops the agent, whatever the agent thinks",
+  "title": "Put a ceiling on the damage, in code",
+  "lead": "A hard limit caps what the agent can do per case, per hour and per day. It lives outside the model, so no clever text can move it. It does not prevent mistakes. It makes them affordable.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "m",
+    "Agent wants to act"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "p",
+    "Within the limits?"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Action goes ahead"
+   ],
+   [
+    162,
+    98,
+    120,
+    50,
+    "r",
+    "Per case, hour and day"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "d",
+    "Person decides"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     222,
+     98
+    ],
+    [
+     222,
+     50
+    ]
+   ],
+   [
+    [
+     308,
+     25
+    ],
+    [
+     308,
+     123
+    ],
+    [
+     334,
+     123
+    ]
+   ]
+  ],
+  "how": [
+   "Ask what the worst hour could cost if every answer were wrong.",
+   "Set a limit per case, per hour and per day that you could live with.",
+   "Stop at the limit and call a person. Never queue and retry."
+  ],
+  "code": [
+   "if amount > PER_CASE: return ask_person(case)",
+   "if spent(hour) + amount > PER_HOUR: return stop_and_call(owner)",
+   "if spent(day) + amount > PER_DAY: return stop_and_call(owner)",
+   "pay(case, amount)                             # limits live here, not in the prompt"
+  ],
+  "chart": {
+   "title": "What three bad hours could cost, in thousand dollars",
+   "labels": [
+    "No limit",
+    "$2,000 an hour",
+    "$5,000 a day"
+   ],
+   "series": [
+    "Cost"
+   ],
+   "values": [
+    [
+     48,
+     6,
+     5
+    ]
+   ],
+   "hi": [
+    1,
+    2
+   ],
+   "unit": "k",
+   "max": 56
+  },
+  "chartsrc": "Calculated by this playbook from invented numbers: 200 refunds an hour of $80 each, all wrong, noticed after three hours.",
+  "evidence": "In 2012, faulty software at a US trading firm sent over 4 million orders in 45 minutes while trying to fill 212. The regulator found that it lacked the controls to stop them.{5}",
+  "stat": "45 minutes",
+  "statText": "for faulty software at a US trading firm to send over 4 million orders while trying to fill 212",
+  "short": "US Securities and Exchange Commission, 2013. Trading software, not an AI agent.",
+  "use": [
+   "The agent spends, sends or deletes",
+   "It works faster than you can watch",
+   "Every hour has a normal volume"
+  ],
+  "avoid": [
+   "The limit is in a prompt",
+   "It is so low that it stops daily",
+   "Nobody answers the alert"
+  ],
+  "fail": [
+   [
+    "It is raised once, and never lowered",
+    "Let every increase expire after a week"
+   ],
+   [
+    "It caps each case, not the total",
+    "Add limits per hour and per day"
+   ],
+   [
+    "It is hit at night",
+    "Stop by default, and queue nothing"
+   ]
+  ],
+  "when": "Always",
+  "owner": "Engineering lead",
+  "takes": "A few lines of code",
+  "stops": "An expensive hour",
+  "weak": "Raised, never lowered",
+  "notes": "Hard limits do not prevent mistakes, they make them affordable. In 2012, faulty software at a US trading firm sent more than 4 million orders in 45 minutes while trying to fill 212 customer orders. The regulator found that the firm lacked the controls to stop them. The software was not an AI agent, but an agent that acts at machine speed carries the same risk."
+ },
+ {
+  "n": 6,
+  "h": 150,
+  "labels": [],
+  "name": "Random sample",
+  "where": "Would you notice?",
+  "tag": "Code picks the cases, so nobody can pick the easy ones",
+  "title": "A person must check cases picked by chance",
+  "lead": "Once cases go ahead without a check, a random sample is your only honest measure. People naturally check what looks odd. That finds errors, but it cannot tell you the error rate.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "All finished cases"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "p",
+    "Code picks at random"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "d",
+    "Person checks in full"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Error rate, as a range"
+   ],
+   [
+    162,
+    98,
+    120,
+    50,
+    "r",
+    "Fixed number per type"
+   ],
+   [
+    543,
+    98,
+    131,
+    50,
+    "p",
+    "Promote, hold, roll back"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     222,
+     98
+    ],
+    [
+     222,
+     50
+    ]
+   ],
+   [
+    [
+     608,
+     50
+    ],
+    [
+     608,
+     98
+    ]
+   ]
+  ],
+  "how": [
+   "Pick a fixed number per case type each week, before anyone looks.",
+   "Check each one in full, without showing the agent’s confidence.",
+   "Report a range, not a single number, and keep checking odd cases as well."
+  ],
+  "code": [
+   "random_part = random.sample(finished[kind], PER_WEEK)",
+   "odd_part = [c for c in finished[kind] if looks_odd(c)]",
+   "rate = range_of(errors(random_part), PER_WEEK)      # only the random part counts",
+   "fix(errors(random_part) + errors(odd_part))         # but every error is useful"
+  ],
+  "chart": {
+   "title": "The error rate you would report, for the same 1,000 cases",
+   "labels": [
+    "The truth",
+    "From a random sample",
+    "From odd-looking cases"
+   ],
+   "series": [
+    "Rate"
+   ],
+   "values": [
+    [
+     3.8,
+     3.8,
+     20.0
+    ]
+   ],
+   "hi": [
+    2
+   ],
+   "unit": "%",
+   "max": 23
+  },
+  "chartsrc": "Calculated by this playbook from invented numbers: 900 normal-looking cases with 18 errors, 100 odd-looking with 20. Average result of a random sample.",
+  "evidence": "Checking the odd cases overstates the rate here, and still never sees the 18 errors in cases that looked fine.",
+  "stat": "18 of 38",
+  "statText": "errors sit in cases that looked normal, so checking only odd cases never finds them (invented numbers)",
+  "short": "Calculated by this playbook. 900 normal-looking cases with 18 errors, 100 odd-looking with 20.",
+  "use": [
+   "Cases go ahead unchecked",
+   "You can judge a case afterwards",
+   "There are enough cases"
+  ],
+  "avoid": [
+   "It is the only check on serious risks",
+   "The checker sees the answer first",
+   "The result changes nothing"
+  ],
+  "fail": [
+   [
+    "People check only what looks odd",
+    "Let code pick, and count only those"
+   ],
+   [
+    "The sample shrinks in busy weeks",
+    "Fix the number, and pause if it is missed"
+   ],
+   [
+    "The checker copies the agent",
+    "Hide its answer until they have decided"
+   ]
+  ],
+  "when": "Every week",
+  "owner": "Quality lead",
+  "takes": "Hours of checking",
+  "stops": "Slow, silent decline",
+  "weak": "Swapped for odd cases",
+  "notes": "The numbers here are invented to show the effect. Of 1,000 cases, 100 look odd and hold 20 errors, and 900 look normal and hold 18. If people check only the odd ones they report 20 percent errors, when the truth is 3.8, and they never find the other 18. Keep checking odd cases, but take the error rate only from the random ones."
+ },
+ {
+  "n": 7,
+  "h": 150,
+  "labels": [
+   [
+    297,
+    18,
+    "Yes"
+   ]
+  ],
+  "name": "Stop rule",
+  "where": "Would you notice?",
+  "tag": "One named person may stop it, and knows when to",
+  "title": "Decide in advance what makes you stop",
+  "lead": "A stop rule says which result ends the experiment and who acts on it. Without one, bad weeks get explained away. The person needs the right to stop first and discuss later.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "p",
+    "This week’s sample"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "p",
+    "Over the line?"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "d",
+    "Owner stops it today"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Back one level"
+   ],
+   [
+    162,
+    98,
+    120,
+    50,
+    "r",
+    "Line written in advance"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "r",
+    "Stand-in, for holidays"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     222,
+     98
+    ],
+    [
+     222,
+     50
+    ]
+   ],
+   [
+    [
+     394,
+     98
+    ],
+    [
+     394,
+     50
+    ]
+   ]
+  ],
+  "how": [
+   "Write the line as a number: this many errors in this many cases.",
+   "Name one owner and one stand-in. Neither should own the savings.",
+   "Stop on one serious error, without waiting for the sample."
+  ],
+  "code": [
+   "STOP_AT = {50: 3, 100: 4, 200: 6}             # errors, by cases checked",
+   "if serious_error or errors >= STOP_AT[checked]:",
+   "    set_level(kind, level - 1)                # first",
+   "    tell(owner, team, reason)                 # then discuss"
+  ],
+  "chart": {
+   "title": "Chance of raising the alarm in one week, after errors rise from 1% to 5%",
+   "labels": [
+    "20 cases a week",
+    "50 cases a week",
+    "100 cases a week",
+    "200 cases a week"
+   ],
+   "series": [
+    "Chance"
+   ],
+   "values": [
+    [
+     26,
+     46,
+     74,
+     94
+    ]
+   ],
+   "hi": [
+    3
+   ],
+   "unit": "%",
+   "max": 108
+  },
+  "chartsrc": "Calculated by this playbook. The alarm goes off by mistake in fewer than 2 weeks in 100 while errors stay at 1%.",
+  "evidence": "With 20 cases a week, a fivefold rise in errors goes unnoticed in most weeks. A stop rule is only as quick as the sample behind it.",
+  "stat": "26% vs 94%",
+  "statText": "chance of noticing a fivefold rise in errors within a week, with 20 or with 200 checked cases",
+  "short": "Calculated by this playbook. Error rate rises from 1% to 5%. Exact binomial.",
+  "use": [
+   "Cases go ahead unchecked",
+   "The sample arrives every week",
+   "There is a level to go back to"
+  ],
+  "avoid": [
+   "Stopping needs a meeting",
+   "The owner is paid on savings",
+   "The line is “if it gets bad”"
+  ],
+  "fail": [
+   [
+    "Nobody has the authority",
+    "Put a name and a stand-in on it"
+   ],
+   [
+    "The bad week gets explained away",
+    "Stop first, explain later"
+   ],
+   [
+    "It has never been used",
+    "Rehearse it once a quarter (8)"
+   ]
+  ],
+  "when": "Every week",
+  "owner": "One named person",
+  "takes": "A number and a name",
+  "stops": "Explaining it away",
+  "weak": "Nobody dares to use it",
+  "notes": "These figures are calculated. Suppose errors rise from 1 to 5 percent. With 20 checked cases a week, the alarm goes off in the first week only 26 percent of the time. With 200 cases it is 94 percent. The other half of the rule is authority. The owner must be able to stop first and discuss later, and should not be the person who owns the savings."
+ },
+ {
+  "n": 8,
+  "h": 150,
+  "labels": [],
+  "name": "Rollback",
+  "where": "Can you go back?",
+  "tag": "The old way of working still works, because you practice it",
+  "title": "You can go back only if the old way still works",
+  "lead": "Rolling back means one level down, today, with people who can still do the work. The switch is the easy part. The skills, the access and the staff are what quietly disappear.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "Something is wrong"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "d",
+    "Owner says stop"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "p",
+    "Agent goes down a level"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Team takes over"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "p",
+    "Find what it already did"
+   ],
+   [
+    543,
+    98,
+    131,
+    50,
+    "r",
+    "Practiced every quarter"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     394,
+     50
+    ],
+    [
+     394,
+     98
+    ]
+   ],
+   [
+    [
+     608,
+     98
+    ],
+    [
+     608,
+     50
+    ]
+   ]
+  ],
+  "how": [
+   "Build a switch per case type that takes effect in minutes.",
+   "List what the agent has already done, so that somebody can repair it.",
+   "Keep a small share of cases with people, and rehearse once a quarter."
+  ],
+  "code": [
+   "set_level(kind, level - 1)                    # one switch, no deployment",
+   "open_cases(kind).hand_to(team)",
+   "damage = actions(kind, since=last_good_day)   # what needs repair?",
+   "assert minutes_to_switch < 15                 # measured in the last drill"
+  ],
+  "chart": {
+   "title": "Colonoscopies without AI help that found a growth",
+   "labels": [
+    "Before AI was introduced",
+    "After AI was introduced"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     28.4,
+     22.4
+    ]
+   ],
+   "hi": [
+    1
+   ],
+   "unit": "%",
+   "max": 33
+  },
+  "chartsrc": "Source: Budzyń and others, 2025.{6} 1,443 patients at four centers in Poland, three months before and after.",
+  "evidence": "Doctors who had worked with AI found fewer growths without it. It was not a randomized study, so other causes are possible. Skills may fade within months.",
+  "stat": "28% → 22%",
+  "statText": "of colonoscopies without AI help found a growth, before and after doctors had worked with AI",
+  "short": "Budzyń and others, 2025. 1,443 patients, four centers. Not randomized.",
+  "use": [
+   "Every launch, without exception",
+   "The work cannot simply stop",
+   "The team is being reassigned"
+  ],
+  "avoid": [
+   "The old system is switched off",
+   "The people have moved on",
+   "It has never been tried"
+  ],
+  "fail": [
+   [
+    "The manual process no longer exists",
+    "Keep 5% of cases with people"
+   ],
+   [
+    "Only the software goes back",
+    "List and repair what it already did"
+   ],
+   [
+    "It takes a deployment",
+    "Use a setting that the owner can change"
+   ]
+  ],
+  "when": "Built before launch",
+  "owner": "Operations lead",
+  "takes": "A drill each quarter",
+  "stops": "Being stuck with it",
+  "weak": "Nobody can do it by hand",
+  "notes": "Rollback is about people more than software. In this study at four Polish centers, doctors found growths in 28.4 percent of colonoscopies without AI before AI was introduced, and in 22.4 percent afterwards. It compared before and after and was not randomized, so there may be other causes. Keep a share of cases with people, and rehearse the return."
+ },
+ {
+  "n": 9,
+  "h": 150,
+  "labels": [],
+  "name": "Change control",
+  "where": "Can you go back?",
+  "tag": "A new model starts again from a lower level",
+  "title": "A new model has not earned the old model’s freedom",
+  "lead": "A new model, prompt, tool or policy makes a new agent. Its past results belong to the old one. Test it again, move it back to a level where people check, and let it earn its way up.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "New model, prompt or rule"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "p",
+    "Repeat the full test"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "p",
+    "Start at Assisted"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Earn each level again"
+   ],
+   [
+    162,
+    98,
+    120,
+    50,
+    "r",
+    "Old cases and old errors"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "d",
+    "Owner approves"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     222,
+     98
+    ],
+    [
+     222,
+     50
+    ]
+   ],
+   [
+    [
+     394,
+     98
+    ],
+    [
+     394,
+     50
+    ]
+   ]
+  ],
+  "how": [
+   "Fix the model version, so that it cannot change without you.",
+   "Repeat the full test, and look at what used to work and now fails.",
+   "Go back to Assisted, and count cases from zero."
+  ],
+  "code": [
+   "agent = (model_version, prompt, tools, policy)   # any change is a new agent",
+   "if agent != last_agent:",
+   "    broken = [c for c in old_cases if was_right(c) and now_wrong(c)]",
+   "    level = min(level, ASSISTED); cases_counted = 0"
+  ],
+  "chart": {
+   "title": "Correct answers to the same number puzzles, by version of one AI model",
+   "labels": [
+    "March 2023",
+    "June 2023"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     84,
+     51
+    ]
+   ],
+   "hi": [
+    1
+   ],
+   "unit": "%",
+   "max": 98
+  },
+  "chartsrc": "Source: Chen and others, 2023.{7} GPT-4, asked whether a number is prime. A narrow test: other tasks improved.",
+  "evidence": "Same product name, different behavior three months later. One large operator says that about 70% of its outages came from changes to a live system.{8}",
+  "stat": "84% → 51%",
+  "statText": "correct answers to the same number puzzles, from two versions of one AI model three months apart",
+  "short": "Chen and others, 2023. One narrow task. Other tasks improved.",
+  "use": [
+   "The provider retires a model",
+   "Somebody edits the prompt",
+   "A policy or a price changes"
+  ],
+  "avoid": [
+   "The version is “latest”",
+   "Small edits skip the test",
+   "Everything changes at once"
+  ],
+  "fail": [
+   [
+    "The new model keeps the old level",
+    "Tie the level to the exact version"
+   ],
+   [
+    "The score is higher, but old cases break",
+    "List every case that got worse"
+   ],
+   [
+    "The provider changes it silently",
+    "Fix the version, and test every week"
+   ]
+  ],
+  "when": "Every change",
+  "owner": "Engineering lead",
+  "takes": "A test you can repeat",
+  "stops": "Borrowed trust",
+  "weak": "Skipped for small edits",
+  "notes": "Any change makes a new agent. In this study, one model answered 84 percent of the same number puzzles correctly in March 2023 and 51 percent in June. It is a narrow test, and the same model got better at other tasks, which is exactly why you must repeat your own test. Go back to a level where people check, and count cases from zero."
+ }
+]
